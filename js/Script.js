@@ -5,6 +5,36 @@ const openingstijden = {
   extra: "", // bv. "tweede paasdag ook geopend"; leeg = geen extra regel
 };
 
+// Aangepaste openingstijden (pop-up met afbeelding). De link verdwijnt
+// vanzelf vanaf de datum in "tot" (lokale tijd van de bezoeker).
+// Volgende keer: nieuwe afbeelding in assets/, tekst en datum aanpassen.
+const aangepasteTijden = {
+  tekst: "Aangepaste openingstijden feestdagen",
+  afbeelding: "assets/feestdagen.webp",
+  alt: "Openingstijden kerst en oud en nieuw: wo 23 dec 09.00-16.00, do 24 dec 09.00-14.00 (bestellen kan), vr 25 t/m zo 27 dec gesloten, wo 30 dec 09.00-16.00 en do 31 dec 09.00-15.00 (met oliebollenverkoop), vr 1 t/m zo 3 jan gesloten",
+  tot: new Date(2027, 0, 4), // 4 januari 2027 00:00 = na 3 januari weg
+};
+
+function openAangepasteTijden() {
+  let dialoog = document.getElementById("aangepaste-tijden");
+  if (!dialoog) {
+    dialoog = document.createElement("dialog");
+    dialoog.id = "aangepaste-tijden";
+    dialoog.className = "popup-tijden";
+    dialoog.setAttribute("aria-label", aangepasteTijden.tekst);
+    dialoog.innerHTML = `
+      <button type="button" class="close-btn" aria-label="Sluiten">×</button>
+      <img src="${aangepasteTijden.afbeelding}" alt="${aangepasteTijden.alt}" width="1000" height="1333" />`;
+    dialoog.querySelector(".close-btn").addEventListener("click", () => dialoog.close());
+    // Klik naast de afbeelding (op de achtergrond) sluit ook
+    dialoog.addEventListener("click", (e) => {
+      if (e.target === dialoog) dialoog.close();
+    });
+    document.body.appendChild(dialoog);
+  }
+  dialoog.showModal();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   ["openingstijden-desktop", "openingstijden-mobiel"].forEach((id) => {
     const el = document.getElementById(id);
@@ -12,6 +42,17 @@ document.addEventListener("DOMContentLoaded", () => {
       el.innerHTML = `Openingstijden:<br />${openingstijden.dagen}<br />${openingstijden.tijden}`;
       if (openingstijden.extra) {
         el.innerHTML += `<br />${openingstijden.extra}`;
+      }
+      if (new Date() < aangepasteTijden.tot) {
+        const link = document.createElement("a");
+        link.className = "link tijden-link";
+        link.href = aangepasteTijden.afbeelding; // zonder JS opent de afbeelding gewoon
+        link.textContent = aangepasteTijden.tekst;
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          openAangepasteTijden();
+        });
+        el.append(document.createElement("br"), link);
       }
     }
   });
