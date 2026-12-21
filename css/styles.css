@@ -609,3 +609,39 @@ a {
 .navigation:focus-visible {
   color: var(--kleur-l-rood);
 }
+
+/* -------------------- */
+/* === POP-UP AANGEPASTE OPENINGSTIJDEN === */
+/* -------------------- */
+
+.tijden-link {
+  cursor: pointer;
+}
+
+.popup-tijden {
+  padding: 0;
+  border: none;
+  background: transparent;
+  width: min(92vw, 34rem, 66vh); /* 3:4, past ook op lage schermen */
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+}
+
+.popup-tijden::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.popup-tijden img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.popup-tijden .close-btn {
+  top: 0.25rem;
+  right: 0.75rem;
+  z-index: 1;
+  line-height: 1;
+}
